@@ -1,0 +1,13 @@
+{
+  "comment": "Pretraining mixture on fm and cp based on experimentation.",
+  "pretrain": {
+    "finemath": {"registry": "finemath", "num_shards": 20},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 10}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 46000}
+  }
+}
