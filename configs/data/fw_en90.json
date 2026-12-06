@@ -1,0 +1,12 @@
+{
+  "comment": "Baseline + fineweb filter with 90% english certainty threshold. Build with: python -m scripts.prepare_data --config configs/data/fw_en90.json",
+  "pretrain": {
+
+    "fineweb_en90": {
+            "registry": "fineweb",
+            "num_shards": 4,
+            "filter": "my_filters:confident_english_90",
+            "data_flops": 0
+        }
+  }
+}

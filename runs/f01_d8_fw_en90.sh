@@ -10,17 +10,17 @@
 # Your submission needs a runner like this one: cp runs/baseline.sh runs/experiment.sh, then change the data config,
 # mixtures and training stages to your recipe. It must rebuild your model from scratch, end to end, without manual steps.
 #
-#   bash runs/f00_base_lang_80.sh                       # 1 GPU
-#   NPROC=4 bash runs/f00_base_lang_80.sh               # 4 GPUs on one node
-#   WANDB_RUN=baseline bash runs/f00_base_lang_80.sh    # with wandb logging (run `wandb login` first)
+#   bash runs/f01_d8_fw_en90.sh                       # 1 GPU
+#   NPROC=4 bash runs/f01_d8_fw_en90.sh               # 4 GPUs on one node
+#   WANDB_RUN=baseline bash runs/f01_d8_fw_en90.sh    # with wandb logging (run `wandb login` first)
 # =============================================================================
 set -e
 export OMP_NUM_THREADS=1
 export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-$HOME/.cache/nanochat}"
 NPROC="${NPROC:-1}"
 WANDB_RUN="${WANDB_RUN:-dummy}"
-TAG="${TAG:-f00_base_lang_80_d12}"            # tag of the base checkpoint
-SFT_TAG="${SFT_TAG:-$TAG}"             # tag of the SFT checkpoint
+TAG="${TAG:-f01_d8_fw_en90}"            # tag of the base checkpoint
+SFT_TAG="${SFT_TAG:-${TAG}_sft}"             # tag of the SFT checkpoint
 SKIP_PRETRAIN="${SKIP_PRETRAIN:-}"     # set to 1 to reuse an existing base checkpoint $TAG (data, tokenizer, pretraining skipped)
 mkdir -p "$NANOCHAT_BASE_DIR"
 
@@ -38,16 +38,13 @@ if [ -z "$SKIP_PRETRAIN" ]; then
 # pretraining: FineWeb web text. d12 at a 12:1 data:param ratio trains on ~1.3B tokens; the packing crops ~35% of
 # tokens, so we need ~2B tokens of documents ~ 4 shards (~0.7B tokens and ~2GB each).
 # SFT: GSM8K-train, MBPP (non-test splits), 21K TinyGSM problems, 46K SmolTalk conversations.
-python -m scripts.prepare_data --config configs/data/f00_base_lang_80.json
+python -m scripts.prepare_data --config configs/data/fw_en90.json
 
-# Tokenizer: the fixed one (BPE, 32K vocab, ~2B characters of fineweb), the same for every team (CPU, free)
-python -m scripts.tok_train
-
+# we assume tokenizer is already trained and in nanochat dir
 # -----------------------------------------------------------------------------
-# Pretraining: d12 (110M scaling params), context 1024, nanochat's compute-optimal 12 tokens/param
 $LAUNCH scripts.base_train $SEP \
-    --depth=12 --max-seq-len=1024 --window-pattern=L \
-    --mixture=configs/mixtures/baseline.json \
+    --depth=8 --max-seq-len=1024 --window-pattern=L \
+    --mixture=configs/mixtures/fineweb_80.json \
     --num-iterations=2520 \
     --device-batch-size=32 \
     --model-tag=$TAG --run=$WANDB_RUN
@@ -67,6 +64,3 @@ $LAUNCH scripts.chat_sft $SEP \
 # -----------------------------------------------------------------------------
 # Evaluate on the validation suite (greedy decoding) + full budget report
 $LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output results/${SFT_TAG}.json
-
-# Package it like a submission (then fill in submission/data_card.json)
-python -m scripts.make_submission --model sft:$SFT_TAG --runner runs/f00_base_lang_80.sh --out submission_f00_base_lang_80
