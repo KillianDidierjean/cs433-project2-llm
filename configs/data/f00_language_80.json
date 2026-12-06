@@ -1,0 +1,12 @@
+{
+  "comment": "Baseline + fineweb filter with 80% english certainty threshold. Build with: python -m scripts.prepare_data --config configs/data/f00_language_80.json",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4, "filter": "my_filters:confident_english", "data_flops": 0}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 46000}
+  }
+}
