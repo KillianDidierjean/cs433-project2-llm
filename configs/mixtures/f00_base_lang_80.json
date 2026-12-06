@@ -1,0 +1,6 @@
+{
+  "comment": "Baseline pretraining mixture: general web text only. Weights are token proportions.",
+  "sources": {
+    "fineweb_en80": 1.0
+  }
+}
