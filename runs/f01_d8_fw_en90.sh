@@ -44,7 +44,7 @@ python -m scripts.prepare_data --config configs/data/fw_en90.json
 # -----------------------------------------------------------------------------
 $LAUNCH scripts.base_train $SEP \
     --depth=8 --max-seq-len=1024 --window-pattern=L \
-    --mixture=configs/mixtures/fineweb_80.json \
+    --mixture=configs/mixtures/fw_en90.json \
     --num-iterations=2520 \
     --device-batch-size=32 \
     --model-tag=$TAG --run=$WANDB_RUN
