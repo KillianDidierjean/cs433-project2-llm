@@ -4,7 +4,7 @@ export PYTHONUNBUFFERED=1
 export OMP_NUM_THREADS=1
 export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-/scratch/$USER/nanochat}"
 NPROC="${NPROC:-1}"
-TAG="${TAG:-k01_d8_fw20_fm40_cp40}"
+TAG="${TAG:-k03_d8_fw20_fm40_cp40}"
 SFT_TAG="${SFT_TAG:-$TAG}"
 SKIP_PRETRAIN="${SKIP_PRETRAIN:-}"
 
@@ -18,7 +18,7 @@ if [ -z "$SKIP_PRETRAIN" ]; then
 
     $LAUNCH scripts.base_train $SEP \
         --depth=8 --max-seq-len=1024 --window-pattern=L \
-        --mixture=configs/mixtures/k01_fw20_fm40_cp40.json \
+        --mixture=configs/mixtures/k03_fw20_fm40_cp40.json \
         --num-iterations=3200 --batch-size=256 --device-batch-size=32 \
         --model-tag=$TAG
 fi
