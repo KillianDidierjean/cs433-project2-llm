@@ -1,0 +1,9 @@
+{
+  "comment": "Prepare finemath, codeparrot, and basic length 150 based filters. Use with configs/mixtures/fm_60_cp_40.json.",
+  "pretrain": {
+
+	"finemath_150": {"registry": "finemath", "num_shards": 5, "filters":"my_filters:length_150"},
+	"codeparrot_150": {"registry": "codeparrot", "num_shards": 4, "filters":"my_filters:length_150"}
+
+  }
+}
