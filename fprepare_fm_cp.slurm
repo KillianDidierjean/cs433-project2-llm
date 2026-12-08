@@ -27,6 +27,6 @@ echo "Nanochat directory: $NANOCHAT_BASE_DIR"
 echo "Start time: $(date)"
 
 # Prepare all sources defined in the config
-python -m scripts.prepare_data --config configs/mixtures/fm_cp.json
+python -m scripts.prepare_data --config configs/data/fm_cp.json
 
 echo "Data preparation completed: $(date)"
