@@ -2,7 +2,7 @@
 #SBATCH --job-name=fprepare_fm_cp
 #SBATCH --partition=l40s
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=32G
+#SBATCH --mem=40G
 #SBATCH --time=02:00:00
 #SBATCH --output=logs/fprepare_fm_cp_%j.out
 
