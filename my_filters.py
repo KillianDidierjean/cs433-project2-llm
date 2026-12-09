@@ -150,3 +150,112 @@ def code_content_1_term(document, record):
 
 def code_content_2_term(document, record):
     return filter_code_content(document, record, 2)
+
+import ast
+
+
+def get_docstring_score(tree):
+    functions = [
+        n for n in ast.walk(tree)
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+    ]
+
+    classes = [
+        n for n in ast.walk(tree)
+        if isinstance(n, ast.ClassDef)
+    ]
+
+    documented_functions = [
+        n for n in functions
+        if ast.get_docstring(n) and len(ast.get_docstring(n).split()) >= 5
+    ]
+
+    documented_classes = [
+        n for n in classes
+        if ast.get_docstring(n) and len(ast.get_docstring(n).split()) >= 5
+    ]
+
+    if not functions and not classes:
+        return 0
+
+    return (
+        2 * len(documented_functions)
+        + 2 * len(documented_classes)
+    ) / (len(functions) + len(classes))
+
+
+def get_computation_score(tree):
+    # Count operations that suggest meaningful computation
+    operations = [
+        n for n in ast.walk(tree)
+        if isinstance(n, (
+            ast.BinOp,
+            ast.Compare,
+            ast.For,
+            ast.While,
+            ast.If,
+            ast.ListComp,
+            ast.DictComp,
+            ast.SetComp,
+            ast.Call,
+        ))
+    ]
+
+    return len(operations)
+
+
+def get_structure_score(tree):
+    functions = [
+        n for n in ast.walk(tree)
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+    ]
+
+    classes = [
+        n for n in ast.walk(tree)
+        if isinstance(n, ast.ClassDef)
+    ]
+
+    return len(functions) + 2 * len(classes)
+
+
+def filter_educational_code(document, record, s):
+    if not isinstance(document, str):
+        return False
+
+    # if len(document) < 200 or len(document) > 50_000:
+    #     return False
+
+    try:
+        tree = ast.parse(document)
+    except (SyntaxError, ValueError, TypeError):
+        return False
+
+    doc_score = get_docstring_score(tree)
+    computation_score = get_computation_score(tree)
+    structure_score = get_structure_score(tree)
+
+    # Require some documented structure
+    if structure_score == 0 or doc_score < 0.5:
+        return False
+
+    # Reject files with almost no computation
+    if computation_score < 5:
+        return False
+
+    # Combined heuristic score
+    score = (
+        3 * doc_score
+        + min(computation_score / 10, 3)
+        + min(structure_score / 3, 2)
+    )
+
+    return score >= s
+
+def educational_code_2(document, record):
+    return filter_educational_code(document, record, s=5.0)
+
+def educational_code_3_5(document, record):
+    return filter_educational_code(document, record, s=3.5)
+
+def educational_code_2(document, record):
+    return filter_educational_code(document, record, s=2.0)
