@@ -1,7 +1,7 @@
 {
   "comment": "Pretraining mixture on fm and cp based on experimentation.",
   "pretrain": {
-    "finemath": {"registry": "finemath", "num_shards": 20},
+    "finemath": {"registry": "finemath", "num_shards": 30},
     "codeparrot": {"registry": "codeparrot", "num_shards": 10}
   },
   "sft": {
