@@ -43,7 +43,7 @@ else
     SEP=""
 fi
 
-python -m scripts.prepare_data --config configs/data/fm_cp_minhashjson
+python -m scripts.prepare_data --config configs/data/fm_cp_minhash.json
 
 # ---------------------------------------------------------------------------
 # Pretraining
