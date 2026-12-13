@@ -251,7 +251,7 @@ def filter_educational_code(document, record, s):
 
     return score >= s
 
-def educational_code_2(document, record):
+def educational_code_5(document, record):
     return filter_educational_code(document, record, s=5.0)
 
 def educational_code_3_5(document, record):
