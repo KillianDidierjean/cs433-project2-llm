@@ -259,3 +259,68 @@ def educational_code_3_5(document, record):
 
 def educational_code_2(document, record):
     return filter_educational_code(document, record, s=2.0)
+
+from datasketch import MinHash, MinHashLSH
+
+
+NUM_PERM = 128
+THRESHOLD = 0.9
+
+lsh_indexes = {
+    "finemath": MinHashLSH(threshold=THRESHOLD, num_perm=NUM_PERM),
+    "codeparrot": MinHashLSH(threshold=THRESHOLD, num_perm=NUM_PERM),
+}
+
+def tokenize(document):
+    return re.findall(r"\w+", document.lower())
+
+def compute_minhash(document):
+    tokens = tokenize(document)
+
+    if len(tokens) < 5:
+        return None
+    # 5-word shingles
+    shingles = [
+        " ".join(tokens[i:i+5])
+        for i in range(len(tokens) - 4)
+    ]
+
+    mh = MinHash(num_perm=NUM_PERM)
+
+    for shingle in shingles:
+        mh.update(shingle.encode("utf-8"))
+
+    return mh
+
+
+doc_counters = {
+    "finemath": 0,
+    "codeparrot": 0,
+}
+
+def filter_document(document, record, dataset):
+    lsh = lsh_indexes[dataset]
+
+    mh = compute_minhash(document)
+
+    if mh is None:
+        return False
+
+    candidates = lsh.query(mh)
+
+    if candidates:
+        return False
+
+    doc_counters[dataset] += 1
+    doc_id = f"{dataset}_{doc_counters[dataset]}"
+
+    lsh.insert(doc_id, mh)
+
+    return True
+
+def filter_finemath(document, record):
+    return filter_document(document, record, "finemath")
+
+def filter_codeparrot(document, record):
+    return filter_document(document, record, "codeparrot")
+

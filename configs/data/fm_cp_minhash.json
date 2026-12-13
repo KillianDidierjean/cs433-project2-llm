@@ -1,0 +1,9 @@
+{
+  "comment": "Prepare finemath, codeparrot, with minhash filters. Use with configs/mixtures/fm_60_cp_40.json.",
+  "pretrain": {
+
+	"finemath_minh": {"registry": "finemath", "num_shards": 5, "filters":"my_filters:filter_finemath"},
+	"codeparrot_minh": {"registry": "codeparrot", "num_shards": 4, "filters":"my_filters:filter_codeparrot"}
+
+  }
+}
