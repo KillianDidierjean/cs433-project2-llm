@@ -5,6 +5,10 @@ def confident_english_80(document, record):
 
 def confident_english_90(document, record):
     return record["language_score"] >= 0.9
+
+def confident_english_73(document, record):
+    return record["language_score"] >= 0.73
+
 TEXT_MIN_LENGTH = 100
 def text_min_length(document, record):
     return len(document.split()) >= TEXT_MIN_LENGTH
