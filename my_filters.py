@@ -268,7 +268,7 @@ from datasketch import MinHash, MinHashLSH
 
 
 NUM_PERM = 128
-THRESHOLD = 0.9
+THRESHOLD = 0.95
 
 lsh_indexes = {
     "finemath": MinHashLSH(threshold=THRESHOLD, num_perm=NUM_PERM),

@@ -1,6 +1,6 @@
 #!/bin/bash
-#SBATCH --job-name=f15_d8_fm60minh_cp40
-#SBATCH --output=logs/slurmf15_d8_fm60minh_cp40_%j.out
+#SBATCH --job-name=f15_2_d8_fm60minh_cp40
+#SBATCH --output=logs/slurmf15_2_d8_fm60minh_cp40_%j.out
 #SBATCH --account=cs-433
 #SBATCH --partition=l40s
 #SBATCH --gres=gpu:1
@@ -21,7 +21,7 @@ export OMP_NUM_THREADS=1
 
 NPROC="${NPROC:-1}"
 WANDB_RUN="${WANDB_RUN:-dummy}"
-TAG="${TAG:-f15_d8_fm60minh_cp40}"
+TAG="${TAG:-f15_2_d8_fm60minh_cp40}"
 SFT_TAG="${SFT_TAG:-${TAG}_sft}"
 
 mkdir -p "$NANOCHAT_BASE_DIR"
@@ -43,7 +43,6 @@ else
     SEP=""
 fi
 
-python -m scripts.prepare_data --config configs/data/fm_cp_minhash.json
 
 # ---------------------------------------------------------------------------
 # Pretraining
@@ -52,7 +51,7 @@ $LAUNCH scripts.base_train $SEP \
     --depth=8 \
     --max-seq-len=1024 \
     --window-pattern=L \
-    --mixture="finemath_minh:0.6,codeparrot:0.4" \
+    --mixture="finemath_minh:0.6,codeparrot_minh:0.4" \
     --num-iterations=3200 \
     --device-batch-size=32 \
     --model-tag="$TAG" \
