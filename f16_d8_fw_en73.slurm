@@ -43,7 +43,7 @@ else
     SEP=""
 fi
 
-python -m scripts.prepare_data --config configs/data/cp_8shards_filtered.json
+python -m scripts.prepare_data --config configs/data/fw_en73.json
 
 # ---------------------------------------------------------------------------
 # Pretraining

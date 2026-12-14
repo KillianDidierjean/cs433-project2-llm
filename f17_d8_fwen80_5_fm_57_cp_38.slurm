@@ -51,7 +51,7 @@ $LAUNCH scripts.base_train $SEP \
     --depth=8 \
     --max-seq-len=1024 \
     --window-pattern=L \
-    --mixture="fineweb_en80:0.05, finemath:0.57, codeparrot:0.38" \
+    --mixture="fineweb_en80:0.05,finemath:0.57,codeparrot:0.38" \
     --num-iterations=3200 \
     --device-batch-size=32 \
     --model-tag="$TAG" \
