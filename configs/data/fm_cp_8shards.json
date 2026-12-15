@@ -1,0 +1,9 @@
+{
+  "comment": "Prepare finemath, codeparrot, with more shards.",
+  "pretrain": {
+
+    "finemath_8shards": {"registry": "finemath", "num_shards": 8, "data_flops": 0},
+	  "codeparrot_8shards": {"registry": "codeparrot", "num_shards": 8, "data_flops": 0}
+
+  }
+}

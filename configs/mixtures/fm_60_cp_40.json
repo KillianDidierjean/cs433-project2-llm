@@ -1,0 +1,7 @@
+{
+  "comment": "60% finemath, 40% codeparrot Weights are token proportions.",
+  "sources": {
+    "finemath": 0.6,
+	"codeparrot": 0.4
+  }
+}

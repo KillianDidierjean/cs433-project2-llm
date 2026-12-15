@@ -1,0 +1,8 @@
+{
+  "comment": "Prepare finemath, codeparrot, with more shards, filtered",
+  "pretrain": {
+
+	"codeparrot_8shards_filt": {"registry": "codeparrot", "num_shards": 8, "data_flops": 0, "filter":"my_filters:educational_code_2"}
+
+  }
+}

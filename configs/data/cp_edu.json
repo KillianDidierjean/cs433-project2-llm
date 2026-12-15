@@ -1,0 +1,11 @@
+{
+  "comment": "Prepare codeparrot with educational content filter.",
+  "pretrain": {
+
+	"codeparrot_edu_3_5": {"registry": "codeparrot", "num_shards": 4, "filters":"my_filters:educational_code_3_5", "data_flops": 0},
+	"codeparrot_edu_2": {"registry": "codeparrot", "num_shards": 4, "filters":"my_filters:educational_code_2", "data_flops": 0},
+	"codeparrot_edu_5": {"registry": "codeparrot", "num_shards": 4, "filters":"my_filters:educational_code_5", "data_flops": 0}
+
+
+  }
+}

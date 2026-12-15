@@ -1,0 +1,9 @@
+{
+  "comment": "Prepare finemath, codeparrot with basic content recognition filters. Use with configs/mixtures/fm_60_cp_40_1term.json.",
+  "pretrain": {
+
+	"finemath_content_1_term": {"registry": "finemath", "num_shards": 5, "filters":"my_filters:math_content_1_term"},
+	"codeparrot_content_1_term": {"registry": "codeparrot", "num_shards": 4, "filters":"my_filters:code_content_1_term"}
+
+  }
+}

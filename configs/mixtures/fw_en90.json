@@ -1,0 +1,6 @@
+{
+  "comment": "Fineweb 90% confidance pretraining mixture: general web text only. Weights are token proportions.",
+  "sources": {
+    "fineweb_en90": 1.0
+  }
+}

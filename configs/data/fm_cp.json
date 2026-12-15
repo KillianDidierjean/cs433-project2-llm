@@ -1,0 +1,9 @@
+{
+  "comment": "Prepare finemath, codeparrot, and basic rule based filters. Use with configs/mixtures/finemath_codeparrot_and_filtered.json.",
+  "pretrain": {
+
+    "finemath": {"registry": "finemath", "num_shards": 5},
+	  "codeparrot": {"registry": "codeparrot", "num_shards": 4}
+
+  }
+}

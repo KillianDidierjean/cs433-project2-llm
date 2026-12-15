@@ -1,0 +1,7 @@
+{
+  "comment": "60% finemath, 40% codeparrot. Content filtered to search 2 terms. Weights are token proportions.",
+  "sources": {
+    "finemath_content_2_term": 0.6,
+	"codeparrot_content_2_term": 0.4
+  }
+}
