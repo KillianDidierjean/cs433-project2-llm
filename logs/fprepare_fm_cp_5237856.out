@@ -1,0 +1,23 @@
+Resolved 152 packages in 43ms
+Checked 92 packages in 91ms
+Preparing datasets from fm_cp.json
+Nanochat directory: /scratch/fchiu/nanochat
+Start time: mar 08 déc 2026 17:03:36 CET
+=== pretrain source 'finemath': {'registry': 'finemath', 'num_shards': 5}
+[finemath] part 1/5: 104,680 unique documents, 0 contaminated
+[finemath] part 2/5: 104,680 unique documents, 1 contaminated
+[finemath] part 3/5: 104,680 unique documents, 1 contaminated
+[finemath] part 4/5: 104,680 unique documents, 0 contaminated
+[finemath] part 5/5: 104,680 unique documents, 0 contaminated
+[finemath] built: {'raw': 523400, 'empty': 0, 'filtered': 0, 'duplicates': 0, 'contaminated': 2, 'train': 521398, 'val': 2000} -> /scratch/fchiu/nanochat/data/finemath (fingerprint 2cd302154afc)
+=== pretrain source 'codeparrot': {'registry': 'codeparrot', 'num_shards': 4}
+[codeparrot] part 1/4: 49,796 unique documents, 0 contaminated
+[codeparrot] part 2/4: 48,161 unique documents, 0 contaminated
+[codeparrot] part 3/4: 46,899 unique documents, 0 contaminated
+[codeparrot] part 4/4: 48,409 unique documents, 0 contaminated
+[codeparrot] built: {'raw': 194750, 'empty': 0, 'filtered': 0, 'duplicates': 1485, 'contaminated': 0, 'train': 191265, 'val': 2000} -> /scratch/fchiu/nanochat/data/codeparrot (fingerprint 22f719bf4f29)
+
+Summary:
+  pretrain           finemath: train 521,398 | val 2,000 | duplicates 0 | contaminated 2 | fingerprint 2cd302154afc
+  pretrain         codeparrot: train 191,265 | val 2,000 | duplicates 1,485 | contaminated 0 | fingerprint 22f719bf4f29
+Data preparation completed: mar 08 déc 2026 17:10:57 CET
