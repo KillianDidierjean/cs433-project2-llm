@@ -1,0 +1,10 @@
+{
+  "pretrain": {
+    "cp_edu25": {
+      "registry": "codeparrot",
+      "num_shards": 10,
+      "filter": "k_filters:cp_edu_ge25",
+      "data_flops": 9.9662e16
+    }
+  }
+}

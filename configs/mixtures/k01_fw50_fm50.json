@@ -1,0 +1,7 @@
+{
+  "comment": "50% fineweb and 50% finemath (isloate pure effect of finemath)",
+  "sources": {
+    "fineweb": 0.5,
+    "finemath": 0.5
+  }
+}

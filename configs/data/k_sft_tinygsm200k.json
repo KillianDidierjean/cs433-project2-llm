@@ -1,0 +1,5 @@
+{
+  "sft": {
+    "tinygsm_200k": {"registry": "tinygsm", "max_docs": 200000}
+  }
+}

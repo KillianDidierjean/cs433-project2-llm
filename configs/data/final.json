@@ -1,0 +1,15 @@
+{
+  "comment": "Unified data config for our final submitted model (d13 0/60/40 pretrain + Rich 1-pass SFT). fineweb (4 shards) is included strictly for the fixed tokenizer (scripts/tok_train.py).",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "finemath": {"registry": "finemath", "num_shards": 30},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 10}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm_400k": {"registry": "tinygsm", "max_docs": 400000},
+    "metamathqa": {"registry": "metamathqa"},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 46000}
+  }
+}
