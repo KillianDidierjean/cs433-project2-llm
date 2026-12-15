@@ -1,0 +1,12 @@
+{
+  "sft": {
+    "tinygsm_s15_42k": {
+      "registry": "tinygsm",
+      "max_docs": 42000
+    },
+    "smoltalk_s15_92k": {
+      "registry": "smoltalk",
+      "max_docs": 92000
+    }
+  }
+}

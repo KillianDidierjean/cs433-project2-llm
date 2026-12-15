@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Run from the repository root on one CUDA GPU.
+set -euo pipefail
+source runs/lib/simon_posttrain.sh
+
+mix=gsm8k:6,mbpp:8,tinygsm:1,smoltalk:0.8
+part="$mix"
+for ((copy = 1; copy < 4; copy++)); do
+    mix="$mix,$part"
+done
+"$python" -m scripts.chat_sft --device-type cuda --source base \
+    --model-tag k11_d13_fm60_cp40 --model-step 4000 --output-tag s15_k11_s4000_lr_warm \
+    --mixture "$mix" --init-lr-frac 0.55 --num-iterations 300 --batch-size 512 \
+    --device-batch-size 32 --max-seq-len 1024 --load-optimizer 1 --val-every -1 \
+    --warmup-ratio 0.15 --warmdown-ratio 0.7 --final-lr-frac 0
+
+evaluate sft:s15_k11_s4000_lr_warm s15_k11_s4000_lr_warm
