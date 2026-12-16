@@ -1,0 +1,78 @@
+{
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 13,
+    "n_head": 7,
+    "n_kv_head": 7,
+    "n_embd": 896,
+    "window_pattern": "L"
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "6a9c01a1b8b54b1c9fd52c74be47657f",
+        "stage": "base_train",
+        "flops": 2.715914497645609e+18,
+        "finished_at": "2026-12-12T10:23:45+00:00",
+        "run": "dummy",
+        "model_tag": "k12_d13_fm60_cp40_4838",
+        "step": 4838,
+        "tokens": 2536505344,
+        "mixture": {
+          "finemath": 0.6,
+          "codeparrot": 0.4
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "finemath": "2b20b89c9a85902c6e732461073a0a71f38ef2089315b9ed079250bda94269ee",
+            "codeparrot": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372"
+          }
+        }
+      },
+      {
+        "uid": "59ecba5b85bf4dcd8ab484c07afcdf22",
+        "stage": "sft",
+        "flops": 1.9591859439403008e+17,
+        "finished_at": "2026-12-13T11:41:30+00:00",
+        "run": "dummy",
+        "model_tag": "k12_sft_tg400k_mm80",
+        "step": 349,
+        "tokens": 182976512,
+        "mixture": "gsm8k:4,mbpp:8,tinygsm_400k:1,metamathqa:0.80,smoltalk:1",
+        "parent": "base:k12_d13_fm60_cp40_4838:4838",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm_400k": "42d61c6d06f82d7ec2c0dc884b636f66f0b46d14f49844731f89f40d7dd1e659",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579",
+            "smoltalk": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb"
+          }
+        }
+      },
+      {
+        "uid": "30b1d6c7b8ce4a3c983698cef99923e7",
+        "stage": "rl",
+        "flops": 1.0704674113852112e+16,
+        "finished_at": "2026-12-13T20:44:37+00:00",
+        "run": "dummy",
+        "model_tag": "k12_tg400k_mm80_rl8m4m",
+        "step": 150,
+        "rollout_flops": 2151950271027152.0,
+        "math_tokens": 4898899.0,
+        "code_tokens": 2498288.0,
+        "data": {
+          "rl": {
+            "gsm8k": "e03f6abf66c5ba950e6c2640156436f1f55d9b1f4acce45d08c777a286b96760",
+            "tinygsm": "063b14ebd41271d7864b6ee92792b0f76bc4bb74729040fb49559e7cb0309eac",
+            "mbpp": "8261ef1acc2f7790fd286425fe61614cc118791fea6c8a88fb424415e6da0f82"
+          }
+        },
+        "parent": "sft:k12_sft_tg400k_mm80:None"
+      }
+    ],
+    "train_flops": 2.922537766153491e+18
+  }
+}

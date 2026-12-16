@@ -1,0 +1,122 @@
+{
+  "team": "Killian Didierjean, Simon Streuli, Ferdinand Chiu",
+  "sources": [
+    {
+      "name": "codeparrot",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 10
+      },
+      "train_docs": 470278,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "40% token weight in d13 pretraining (configs/mixtures/final.json, 4,838 steps, ~2 epochs). Kept unfiltered after controlled d8 gates showed rule-based, MinHash, and Stack-Edu classifier filters all degraded code diversity and score."
+    },
+    {
+      "name": "finemath",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 30
+      },
+      "train_docs": 3138372,
+      "contaminated_removed": 28,
+      "data_flops": 0.0,
+      "how_used": "60% token weight in d13 pretraining (configs/mixtures/final.json, 4,838 steps, within 1 fresh epoch). Replaced FineWeb completely after d8 iso-FLOP mixture sweeps proved 0/60/40 FineMath/CodeParrot optimal."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "rl",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7098,
+      "contaminated_removed": 2,
+      "data_flops": 0.0,
+      "how_used": "Fixed math RL problem pool (scripts/prepare_data.py --rl) trained with 8M target math tokens in asymmetric 2:1 fast-cooling RL (selected at step 150, 0.36% of B) to lift arithmetic and GSM8K accuracy."
+    },
+    {
+      "name": "mbpp",
+      "kind": "rl",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 420,
+      "contaminated_removed": 32,
+      "data_flops": 0.0,
+      "how_used": "Fixed code RL problem pool (paired with TinyGSM in chat_rl.py) trained with 4M target code tokens (half of math RL to prevent overfitting this small 420-problem pool)."
+    },
+    {
+      "name": "tinygsm",
+      "kind": "rl",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 50000
+      },
+      "train_docs": 50000,
+      "contaminated_removed": 55,
+      "data_flops": 0.0,
+      "how_used": "Fixed code RL problem pool (paired with MBPP in chat_rl.py) trained with 4M target code tokens to reinforce Python-based math problem solving."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7100,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "4 passes (gsm8k:4) in single-pass Rich SFT (349 steps, 6.53% of B) to teach step-by-step math reasoning with <|python_start|> calculator tool calls alongside MetaMathQA."
+    },
+    {
+      "name": "mbpp",
+      "kind": "sft",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 446,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "8 passes (mbpp:8) in single-pass Rich SFT to teach general Python function synthesis and exact code-block formatting."
+    },
+    {
+      "name": "metamathqa",
+      "kind": "sft",
+      "spec": {
+        "registry": "metamathqa"
+      },
+      "train_docs": 233209,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "0.80 pass (metamathqa:0.80, ~187K examples) in single-pass Rich SFT. Provided diverse math chain-of-thought reasoning that lifted pre-RL validation score from 23.65 to 37.23 when paired with gsm8k:4."
+    },
+    {
+      "name": "smoltalk",
+      "kind": "sft",
+      "spec": {
+        "registry": "smoltalk",
+        "max_docs": 46000
+      },
+      "train_docs": 46000,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "1 full pass (smoltalk:1, 46K general chat conversations) in Rich SFT as an essential instruction-following regularizer (cutting to 0.2 dropped post-RL score by -5.58 pts)."
+    },
+    {
+      "name": "tinygsm_400k",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 400000
+      },
+      "train_docs": 400000,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "1 fresh pass (tinygsm_400k:1, 400K examples) in Rich SFT. Bracketed as the optimum (200K=40.27 < 400K=42.68 > 600K=40.03 post-RL) and drove code/python_math to 77.0%."
+    }
+  ],
+  "notes": "All training data comes strictly from the official catalog built with scripts/prepare_data.py. Pretraining uses unfiltered 60% FineMath / 40% CodeParrot (0% FineWeb; FineWeb 4 shards is built only for the fixed BPE tokenizer in scripts/tok_train.py). Controlled d8 ablations showed unfiltered 0/60/40 beat all 13 rule-based, MinHash, and Stack-Edu classifier filters, so no model-based filtering is used in the submitted model (C_data = 0). Post-training uses single-pass Rich SFT (400K TinyGSM + 0.80 MetaMathQA + gsm8k:4 + mbpp:8 + smoltalk:1) followed by fast-cooling 2:1 mixed RL (8M math / 4M code, checkpoint step 150, 97.42% of B).",
+  "data_flops": 0.0
+}
