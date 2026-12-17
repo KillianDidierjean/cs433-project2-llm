@@ -30,12 +30,13 @@ bash runs/experiment.sh
 We started from the course starter repository and added our own run scripts and data configurations.
 
 ### `submission/` folder
-- `model_000150.pt`: final model checkpoint (stored via Git LFS; run `git lfs pull` first).
-- `meta_000150.json`: model configuration and full cumulative compute ledger (`97.42%` of $B$).
+- `submission.json`: submission manifest pointing to `policy/`, the data card, the data manifest, and the runner.
+- `policy/model_000150.pt`: final model checkpoint (stored via Git LFS; run `git lfs pull` first).
+- `policy/meta_000150.json`: model configuration and full cumulative compute ledger (`97.42%` of $B$).
+- `policy/tokenizer/`: unchanged fixed 32,768-token BPE tokenizer from the starter repository (`tokenizer.pkl` and `token_bytes.pt`, with `.pt` stored via Git LFS).
 - `data_card.json`: record of all 10 data sources, document counts, and decontamination counts used for the final model.
 - `data_manifest.json`: SHA-256 fingerprints and metadata for all prepared datasets.
 - `experiment.sh`: copy of the self-contained experiment runner (also in `runs/experiment.sh`).
-- **Tokenizer files**: unchanged fixed 32,768-token BPE tokenizer from the starter repository.
 
 ### `tasks/`, `solvers/`, `nanochat/`, `data/` folders
 Unchanged from the starter repository (zero locked files modified).
@@ -46,13 +47,13 @@ We added `score_codeparrot.py`, which was used during exploratory neural filteri
 ### `runs/` folder
 Contains all team experiment scripts (`.sh` and `.slurm`), prefixed by author initial and experiment number (`k*`, `f*`, `s*`). `.slurm` scripts target EPFL's SCITAS Kuma cluster (e.g., `sbatch runs/<script>.slurm`). **The final end-to-end runner is `runs/experiment.sh`.** Run all scripts from the repository root.
 
-### `configs/data/` and `configs/mixture/` folders
+### `configs/data/` and `configs/mixtures/` folders
 Data preparation and mixture JSON configs invoked by scripts in `runs/`.
 
 ### `results/` folder
 Saved validation evaluation JSON outputs, following the same naming convention as `runs/`.
 
-### `k_filter.py` and `my_filters.py`
+### `k_filters.py` and `my_filters.py`
 Exploratory pretraining data filters, not used in the final submission (unfiltered 60:40 FineMath/CodeParrot performed best), kept for reference.
 
 ### `uv.lock`
