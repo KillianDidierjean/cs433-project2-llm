@@ -53,7 +53,7 @@ Data preparation and mixture JSON configs invoked by scripts in `runs/`.
 Saved validation evaluation JSON outputs, following the same naming convention as `runs/`.
 
 ### `k_filter.py` and `my_filters.py`
-Exploratory pretraining data filters written by Killian (`k_filter.py`) and Ferdinand (`my_filters.py`). Not used in the final submission (unfiltered 60:40 FineMath/CodeParrot performed best), kept for reference.
+Exploratory pretraining data filters, not used in the final submission (unfiltered 60:40 FineMath/CodeParrot performed best), kept for reference.
 
 ### `uv.lock`
 Includes additional hashing/filtering dependencies used during exploration (`uv sync` installs the full environment).
