@@ -1,51 +1,62 @@
 # EPFL CS-433 Project 2, Option A: Compute-Limited LLM Training for Math & Code
 
-This is the repository for our team's Project 2, Option A, for EPFL CS-433, winter 2026. The goal of this project is to determine the most efficient attribution of limited computing ressources, for the training of a Large Language Model. More specifically, we try to optimize it for math and coding tasks.
+This is the repository for our team's Project 2, Option A, for EPFL CS-433 (Fall 2026). The goal of this project is to determine the most effective allocation of a fixed compute budget (*B* = 3 × 10<sup>18</sup> FLOPs) for training a language model from scratch on math and Python coding tasks.
+
+**Final submission summary:** 13-layer Transformer (`rl:k12_tg400k_mm80_rl8m4m:150`), **42.68% (±1.75% SE)** validation accuracy using **97.42%** of *B* (2.923 × 10<sup>18</sup> FLOPs, *C*<sub>data</sub> = 0).
 
 ## What to run
 
-Our model was too big to fit in a standard Git push. We had to use LFS in order to push it. Please run `git lfs pull` at root to get our model.
+### 1. Pull checkpoint & activate environment
+Our final checkpoint is stored via Git LFS. From the repository root, run:
+```bash
+git lfs pull
+uv sync
+source .venv/bin/activate
+```
 
-As a grader, you will then have to run
-`python -m scripts.evaluate --submission submission/` on your evaluation suite. To check flops, use `python -m scripts.check_flops`.
+### 2. Evaluate the submission & check FLOPs
+```bash
+python -m scripts.evaluate --submission submission/
+python -m scripts.check_flops --depth 13 --max-seq-len 1024
+```
+
+### 3. Reproduce from scratch
+To rebuild all datasets, pretrain, SFT, RL, and package `submission/` from scratch (~8.6 GPU-hours on a single NVIDIA L40S):
+```bash
+bash runs/experiment.sh
+```
 
 ## Code explanation
-We were given a starting structure on which we added our own scripts, and data configurations. We assume you are already familiar with the initial code.
+We started from the course starter repository and added our own run scripts and data configurations.
 
-### `submission` folder
-`experiment.sh`: this is the experiment runner, that builds our entire project from scratch.
+### `submission/` folder
+- `model_000150.pt`: final model checkpoint (stored via Git LFS; run `git lfs pull` first).
+- `meta_000150.json`: model configuration and full cumulative compute ledger (`97.42%` of $B$).
+- `data_card.json`: record of all 10 data sources, document counts, and decontamination counts used for the final model.
+- `data_manifest.json`: SHA-256 fingerprints and metadata for all prepared datasets.
+- `experiment.sh`: copy of the self-contained experiment runner (also in `runs/experiment.sh`).
+- **Tokenizer files**: unchanged fixed 32,768-token BPE tokenizer from the starter repository.
 
-`data_card.json`: a record of the data we used to train our model. 
+### `tasks/`, `solvers/`, `nanochat/`, `data/` folders
+Unchanged from the starter repository (zero locked files modified).
 
-`data_manifest.json`: a record of the datasets we prepared, with information such as name, number of documents, online input files.
+### `scripts/` folder
+We added `score_codeparrot.py`, which was used during exploratory neural filtering (unused in the final model, kept for reference).
 
-**Tokenizer**: this is the fixed tokenizer that was given in the handout.
+### `runs/` folder
+Contains all team experiment scripts (`.sh` and `.slurm`), prefixed by author initial and experiment number (`k*`, `f*`, `s*`). `.slurm` scripts target EPFL's SCITAS Kuma cluster (e.g., `sbatch runs/<script>.slurm`). **The final end-to-end runner is `runs/experiment.sh`.** Run all scripts from the repository root.
 
-`model_000150.pt`: not the model, but a pointer to the model stored via LFS. Please pull with LFS.
+### `configs/data/` and `configs/mixture/` folders
+Data preparation and mixture JSON configs invoked by scripts in `runs/`.
 
-### `tasks`, `solvers`, `nanochat`, `data` folders
-We did not change those folders.
-
-### `scripts` folder
-We added a script `score_codeparrot.py` that we used during the exploration. This script is now unused but we leave it for you to check our work.
-
-### `runs` folder
-
-This is where we put our scripts. The scripts follow a naming convention: the name starts with the author's initial, followed by the experiment number. We left them as a trace of our experiments.
-There are both .sh and .slurm files. the .slurm files must be launched inside of EPFL' SCITAS computing clusters (with e.g `sbatch script_name.slurm`). **Among those scripts is the experiment runner, experiment.sh**.
-Please execute the scripts from root.
-
-### `configs/data` and `configs/mixture`  folders
-We put our own data preparation and data mixture files (.json) in here. Those files are called from our scripts in `runs`.
-
-### `results` folder
-This is where we put the results of our experiments. The naming convention is the same as for the runs.
+### `results/` folder
+Saved validation evaluation JSON outputs, following the same naming convention as `runs/`.
 
 ### `k_filter.py` and `my_filters.py`
-During our exploratory work, we tried multiple filters on our datasets. We did not use them to create the datasets of the final run, but we left them for your conveniance. k_filter was written by Killian, and my_filters by Ferdinand.
+Exploratory pretraining data filters written by Killian (`k_filter.py`) and Ferdinand (`my_filters.py`). Not used in the final submission (unfiltered 60:40 FineMath/CodeParrot performed best), kept for reference.
 
 ### `uv.lock`
-To make our filters, we added hash libraries to the `uv.lock`. Again, we did not need them at the end, but should you be interested in using them, please run `uv sync` first.
+Includes additional hashing/filtering dependencies used during exploration (`uv sync` installs the full environment).
 
 ## Authors
 Killian Didierjean, Simon Streuli, Ferdinand Chiu
